@@ -1,79 +1,210 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071a14">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Feliz Natal</title>
+  <meta name="claude:search"
+    content="Uma árvore de Natal 3D brilhante, desenhada com CSS, que pode ser girada com o dedo. Tem luzes piscando, estrela dourada e neve sobre um céu azul-escuro.">
+  <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
     }
-    * { box-sizing: border-box; }
+
+    html,
     body {
-      min-height: 100vh;
+      height: 100%;
       margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      color: #fff;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(220, 38, 38, .28), transparent 28rem),
-        linear-gradient(145deg, #071a14 0%, #0c2d22 55%, #071a14 100%);
+      overflow: hidden
     }
-    main { position: relative; z-index: 2; width: min(90vw, 680px); text-align: center; }
-    .seal {
-      display: inline-grid;
-      place-items: center;
-      width: 112px;
-      height: 112px;
-      margin-bottom: 28px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .08);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, .28);
-      font-size: 58px;
+
+    body {
+      background: radial-gradient(circle at 50% 55%, #1b3a6b, #0a1633 55%, #050a1c);
+      color: #ffe9a8;
+      font-family: 'Lobster Two', Georgia, serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab
     }
+
     h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(4rem, 12vw, 8.5rem);
-      line-height: .86;
-      letter-spacing: -.065em;
-      text-wrap: balance;
+      margin: 18px 0 0;
+      font-size: clamp(34px, 11vw, 56px);
+      text-shadow: 0 0 18px #ffb93b
     }
-    h1 span { display: block; color: #f5cf74; }
+
     p {
-      max-width: 520px;
-      margin: 28px auto 0;
-      color: rgba(255, 255, 255, .78);
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-      line-height: 1.7;
+      margin: 0 0 14px;
+      font: 14px system-ui, sans-serif;
+      color: #b9c9ee
     }
-    .snow {
+
+    #palco {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      perspective: 900px
+    }
+
+    #cena,
+    #arvore,
+    #arvore * {
+      position: absolute;
+      transform-style: preserve-3d
+    }
+
+    #cena {
+      left: 50%;
+      top: 50%
+    }
+
+    #arvore {
+      transform: rotateY(calc(var(--ry)*1deg))
+    }
+
+    .galho {
+      clip-path: polygon(50% 0, 62% 30%, 57% 29%, 78% 65%, 70% 63%, 100% 100%, 82% 94%, 66% 100%, 50% 94%, 34% 100%, 18% 94%, 0 100%, 30% 63%, 22% 65%, 43% 29%, 38% 30%)
+    }
+
+    .tronco {
+      width: 36px;
+      height: 60px;
+      left: -18px;
+      top: 150px;
+      background: linear-gradient(90deg, #3d2210, #8a5427, #3d2210)
+    }
+
+    .luz {
+      width: 9px;
+      height: 9px;
+      margin: -4px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 6px 2px var(--c), 0 0 16px 5px var(--c);
+      animation: pisca 1.6s ease-in-out infinite alternate
+    }
+
+    .estrela {
+      width: 64px;
+      height: 64px;
+      left: -32px;
+      top: -222px;
+      background: radial-gradient(#fff, #ffe066 40%, #ffaa00);
+      clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)
+    }
+
+    .brilho {
+      width: 120px;
+      height: 120px;
+      left: -60px;
+      top: -250px;
+      border-radius: 50%;
+      background: radial-gradient(#ffd96688, transparent 65%);
+      transform: rotateY(calc(var(--ry)*-1deg))
+    }
+
+    .chao {
+      width: 320px;
+      height: 320px;
+      left: -160px;
+      top: 50px;
+      border-radius: 50%;
+      background: radial-gradient(#fff 0, #a9c8ff55 40%, transparent 70%);
+      transform: rotateX(90deg)
+    }
+
+    .neve {
       position: fixed;
-      inset: -20vh 0 0;
-      z-index: 1;
+      top: -10px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: .7;
       pointer-events: none;
-      opacity: .65;
-      background-image:
-        radial-gradient(circle, #fff 1.5px, transparent 1.5px),
-        radial-gradient(circle, #fff 1px, transparent 1px);
-      background-size: 85px 85px, 53px 53px;
-      background-position: 0 0, 24px 31px;
-      animation: snow 14s linear infinite;
+      animation: cai linear infinite
     }
-    @keyframes snow { to { transform: translateY(20vh); } }
-    @media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
+
+    @keyframes pisca {
+      from {
+        opacity: .35
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes cai {
+      to {
+        transform: translate(30px, 105vh)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .neve {
+        display: none
+      }
+
+      .luz {
+        animation: none
+      }
+    }
   </style>
 </head>
+
 <body>
-  <div class="snow" aria-hidden="true"></div>
-  <main>
-    <div class="seal" aria-hidden="true">&#9733;</div>
-    <h1>Feliz <span>Natal</span></h1>
-    <p>Que esta noite seja cheia de luz, paz e momentos especiais ao lado de quem você ama.</p>
-  </main>
+  <h1>Feliz Natal</h1>
+  <div id="palco" role="img" aria-label="Árvore de Natal 3D iluminada">
+    <div id="cena">
+      <div id="arvore" style="--ry:0"></div>
+    </div>
+  </div>
+  <p>Arraste o dedo para girar a árvore</p>
+  <script>
+    const arvore = document.getElementById('arvore'), palco = document.getElementById('palco'), cena = document.getElementById('cena');
+    function cria(classe, estilo, pai = arvore) { const e = document.createElement('div'); e.className = classe; e.style.cssText = estilo; pai.appendChild(e); return e }
+    cria('chao', 'top:50px');
+    cria('tronco', ''); cria('tronco', 'transform:rotateY(90deg)');
+    // camadas: topo, altura, raio
+    const camadas = [[-190, 130, 70], [-125, 135, 95], [-60, 140, 120], [10, 150, 145]];
+    camadas.forEach(([y, h, r], n) => {
+      for (let i = 0; i < 10; i++) {
+        const tom = i % 2 ? '#0b6b39' : '#12874a';
+        cria('galho', `width:${2 * r}px;height:${h}px;left:${-r}px;top:${y}px;transform:rotateY(${i * 18 + n * 7}deg);background:linear-gradient(#3fce7d,${tom} 45%,#064524)`);
+      }
+    });
+    // luzes e bolas em espiral
+    const cores = ['#ffd447', '#ff4d5e', '#4dc3ff', '#ff7bf2', '#fff6d5'];
+    for (let i = 0; i < 90; i++) {
+      const t = (i + 1) / 91, y = -165 + t * 320, r = 18 + t * 118, a = (i * 67) % 360;
+      cria('luz', `--c:${cores[i % 5]};animation-delay:-${(i * .37) % 3}s;top:${y}px;transform:rotateY(${a}deg) translateZ(${r}px) rotateY(calc((${-a} - var(--ry))*1deg))`);
+    }
+    cria('brilho', '');
+    cria('estrela', ''); cria('estrela', 'transform:rotateY(90deg)');
+    for (let i = 0; i < 40; i++) { const s = 2 + Math.random() * 4; cria('neve', `left:${Math.random() * 100}vw;width:${s}px;height:${s}px;animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s`, document.body) }
+    function ajusta() { const s = Math.min(palco.clientWidth / 330, palco.clientHeight / 470, 1.6); cena.style.transform = `scale3d(${s},${s},${s}) translateY(10px) rotateX(-8deg)` }
+    addEventListener('resize', ajusta); ajusta();
+    let ang = 0, vel = .25, arrastando = false, x = 0;
+    const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if (calmo) vel = 0;
+    addEventListener('pointerdown', e => { arrastando = true; x = e.clientX; vel = 0 });
+    addEventListener('pointermove', e => { if (!arrastando) return; vel = (e.clientX - x) * .5; ang += vel; x = e.clientX });
+    const solta = () => arrastando = false;
+    addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+    (function quadro() {
+      if (!arrastando) { ang += vel; vel += ((calmo ? 0 : .25) - vel) * .03 }
+      arvore.style.setProperty('--ry', ang);
+      requestAnimationFrame(quadro);
+    })();
+  </script>
 </body>
+
 </html>
